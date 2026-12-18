@@ -1,26 +1,375 @@
 @import "tailwindcss";
 
+/* ===========================================================================
+   Bear Builders · Fairview, MI · design tokens
+   Kept their brand and modernized it. The palette, "Walnut & Charcoal", is drawn
+   from their own site and their work: warm honey-pine and walnut, the charcoal of
+   their bear mark and their Services panels, and their one gold. "Nature starts,
+   we finish" — so the page is warm raw wood, and the finish is the amber gold and
+   the deep charcoal.
+   (Palette "Walnut & Charcoal", type "Craftsman", picked by Chris 2026-12-14.)
+
+   The page is warm cream with a brown fade. Ink is near-black charcoal.
+   Gold is the one pop — the emphasized word, the main button, a thin rule. Never a slab.
+   Charcoal grey carries the Services-style panels; a deeper charcoal is the dark band.
+   =========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* the warm neutral ladder */
+  --paper: #f5ecd9; /* the page: warm cream */
+  --wash: #eadabd; /* the brown hero fade, panels behind photos */
+  --bone: #eaddc6; /* cards, mats, frames */
+  --honey: #efe2c6; /* a warmer light band, one step toward finished */
+  --toffee: #e4d2ac; /* the warmest light band, nearest the finished footer */
+  --line: #dbcbad; /* thin rules */
+  --stone: #645a48; /* secondary text (5.4:1 on the page) */
+  --ink: #201f1d; /* all main text (15:1 on the page) */
+
+  /* the gold — the one pop */
+  --gold: #e8a528; /* buttons, fills */
+  --gold-hover: #cf8b12; /* button hover */
+  --gold-deep: #a8690f; /* large text emphasis on light, e.g. the "finish." word (3.8:1) */
+  --gold-ink: #6e4a12; /* small uppercase labels on light (6.5:1) */
+  --gold-soft: #f4d184; /* gold on the dark panels */
+
+  /* the darks */
+  --char: #3b3a38; /* the warm-charcoal Services panel */
+  --on-char: #f4ecdc;
+  --char-haze: #bdb6a8; /* quiet text on charcoal (6.6:1) */
+  --deep: #1d1d1f; /* the deepest band + footer */
+  --on-deep: #f4ecdc;
+  --deep-haze: #b8b1a4; /* quiet text on the deep band (7.6:1) */
+
+  /* finish-sample swatches (the three services) */
+  --fin-weathered: repeating-linear-gradient(94deg, #9a8d7a, #9a8d7a 9px, #8a7c68 9px, #8a7c68 18px, #a89b86 18px, #a89b86 25px);
+  --fin-stain: linear-gradient(94deg, #b5793c, #7a451b);
+  --fin-gloss: linear-gradient(110deg, #e9bd7d, #cf9a52);
+
+  /* Kindling site-conventions theme vars (docs/site-conventions.md). Nothing reads
+     them yet; kept so a later Pilot Light hookup is easy. */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface: var(--bone);
+  --border: var(--line);
+  --muted-foreground: var(--stone);
+  --brand: var(--gold);
+  --brand-foreground: #241a0c;
+  --radius: 14px;
+  --radius-field: 9px;
+  --radius-button: 10px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-bone: var(--bone);
+  --color-honey: var(--honey);
+  --color-toffee: var(--toffee);
+  --color-line: var(--line);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-char: var(--char);
+  --color-on-char: var(--on-char);
+  --color-char-haze: var(--char-haze);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-deep-haze: var(--deep-haze);
+
+  /* next/font variables, wired up in app/layout.tsx */
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-nunito);
+  --font-hand: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---- Base ---------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Tailwind v4 drops the pointer cursor on buttons — put it back. */
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--gold-deep);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---- Components ---------------------------------------------------------- */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.375rem;
+  }
+  @media (min-width: 900px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Type: Craftsman */
+  .display {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .hand {
+    font-family: var(--font-caveat), cursive;
+    font-weight: 700;
+  }
+  /* small letterspaced caps — the only all-caps on the site */
+  .label {
+    font-family: var(--font-nunito), sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .on-dark .label {
+    color: var(--gold-soft);
+  }
+  .eyebrow {
+    font-family: var(--font-caveat), cursive;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--gold-deep);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 52px;
+    padding: 0 1.7rem;
+    border-radius: var(--radius-button);
+    border: 2px solid transparent;
+    font-family: var(--font-nunito), sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    background: var(--gold);
+    color: #241a0c;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    background: var(--gold-hover);
+  }
+  /* Secondary button: still a button, just warmed into the palette — a walnut outline
+     on bone. Gold stays the one pop. */
+  .btn-line {
+    background: var(--bone);
+    border-color: var(--gold-ink);
+    color: var(--gold-ink);
+  }
+  .btn-line:hover {
+    background: var(--gold-ink);
+    border-color: var(--gold-ink);
+    color: var(--paper);
+  }
+  .btn-light {
+    background: var(--on-deep);
+    color: var(--deep);
+  }
+  .btn-light:hover {
+    background: #fff;
+  }
+
+  /* The bear mark, filled by any color — their real outline, masked so it recolors */
+  .bearmark {
+    -webkit-mask: url(/bear-mark.png) center / contain no-repeat;
+    mask: url(/bear-mark.png) center / contain no-repeat;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  /* Framed photos: a finished-wood frame (the same board the plaques are cut from),
+     with a carved highlight, a routed inner edge and a soft drop. */
+  .frame {
+    background: linear-gradient(135deg, #d3b485 0%, #b5853f 48%, #96652f 100%);
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid rgba(40, 22, 8, 0.4);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.5), inset 0 -3px 6px rgba(40, 22, 8, 0.28), 0 34px 60px -42px rgba(40, 28, 12, 0.6);
+  }
+  .frame > .photo {
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(40, 22, 8, 0.35);
+  }
+  .photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .photo :where(img) {
+    object-fit: cover;
+  }
+
+  /* Dark panels */
+  .panel-char {
+    background: var(--char);
+    color: var(--on-char);
+  }
+  .panel-deep {
+    background: var(--deep);
+    color: var(--on-deep);
+  }
+
+  /* Cards — a finished-edge feel: a thin sheen on the top edge, a soft lift below */
+  .card {
+    background: var(--bone);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 14px 30px -24px rgba(40, 28, 12, 0.5);
+  }
+
+  /* A log-end ring field, held behind a section's content as quiet decoration. The
+     child <svg> is positioned by the caller. The ring is NOT clipped, so it bleeds past
+     the section edge (including the bottom) instead of cutting off on a hard line; the
+     section's own opaque background and the next band cover whatever runs off. */
+  .logfield {
+    position: relative;
+    isolation: isolate;
+    overflow: clip; /* clip the ring to this band: it cuts off at a colour change */
+  }
+  /* Opt in only where the next/previous band is the SAME colour, so the ring may run past
+     the seam without crossing into a different-coloured band. */
+  .logfield-bleed {
+    overflow: visible;
+    overflow-x: clip; /* still no sideways bleed (no horizontal scroll) */
+  }
+  .logfield > svg {
+    z-index: -1;
+  }
+  .logfield > :where(.wrap, .ringfield-front) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Wood grain — the long-grain face of a board, the quiet companion to the rings'
+     end-grain. Three vertical streak layers at coprime spacings so it reads as grain,
+     not a ruler. A surface for the plain fields; sits under the ring fields and text,
+     kept faint enough to stay clear of it. Pairs with a background-color utility. */
+  .grain {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(58, 40, 16, 0.05) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(90deg, rgba(58, 40, 16, 0.034) 0 1px, transparent 1px 13px),
+      repeating-linear-gradient(90deg, rgba(58, 40, 16, 0.026) 0 1px, transparent 1px 23px);
+  }
+  .grain-dark {
+    background-image:
+      repeating-linear-gradient(90deg, rgba(247, 234, 208, 0.035) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(90deg, rgba(247, 234, 208, 0.022) 0 1px, transparent 1px 13px),
+      repeating-linear-gradient(90deg, rgba(247, 234, 208, 0.016) 0 1px, transparent 1px 23px);
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.7rem 0.9rem;
+    font-size: 16px; /* >=16px so iOS doesn't zoom on focus */
+    color: var(--ink);
+    background: #fff;
+    border: 1.6px solid var(--line);
+    border-radius: var(--radius-field);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--gold-deep);
+    box-shadow: 0 0 0 3px rgba(168, 105, 15, 0.18);
+  }
+  /* Select: drop the inconsistent native arrow for one walnut chevron, parked at the edge */
+  select.field {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.6rem;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e4a12' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+    background-size: 15px;
+  }
+
+  /* The clipboard: a finished-wood slab you'd fill out at the shop counter. A brass clip
+     holds a warm paper sheet; the fields sit on the paper. */
+  .slab {
+    position: relative;
+    padding: 16px;
+    border: 1px solid rgba(40, 22, 8, 0.45);
+    border-radius: 16px;
+    background: linear-gradient(152deg, #caa469 0%, #a9763c 46%, #875429 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.42), inset 0 -3px 8px rgba(40, 22, 8, 0.3),
+      0 34px 56px -30px rgba(40, 24, 8, 0.62);
+  }
+  .slab-sheet {
+    border-radius: 7px;
+    background: #fbf5e6; /* warm shop paper */
+    box-shadow: inset 0 0 0 1px rgba(40, 22, 8, 0.1), 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  /* brass clip at the top of the board */
+  .slab-clip {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid rgba(40, 22, 8, 0.42);
+    background: linear-gradient(180deg, #eccf7c 0%, #c79a3c 52%, #a87f2c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 3px rgba(40, 22, 8, 0.28),
+      0 5px 12px -5px rgba(40, 24, 8, 0.6);
+  }
+  .slab-clip::after {
+    content: "";
+    position: absolute;
+    inset: 7px 16px auto 16px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(40, 22, 8, 0.3);
+    box-shadow: 0 6px 0 rgba(40, 22, 8, 0.22);
+  }
 }
